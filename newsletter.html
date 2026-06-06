@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="el" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Xytas Tech — Newsletter Ιουνίου 2026</title>
+<style>
+  /* ============================================================
+     DESIGN TOKENS — swap to match your brand
+     ============================================================ */
+  :root {
+    --color-bg:          #ffffff;
+    --color-surface:     #f5f5f7;
+    --color-surface-2:   #ededf0;
+    --color-dark:        #16171a;
+    --color-dark-2:      #1e2023;
+    --color-accent:      #0066cc;
+    --color-accent-soft: #eaf2fd;
+    --color-accent-dark: #004fa3;
+    --color-ink:         #1d1d1f;
+    --color-ink-soft:    #6e6e73;
+    --color-ink-faint:   #a1a1a6;
+    --color-on-dark:     #f5f5f7;
+    --color-on-dark-soft:#a1a1a6;
+    --color-hairline:    #e3e3e6;
+    --color-hairline-dk: #2c2e32;
+    --color-gold:        #f5a623;
+
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", "Segoe UI", Arial, sans-serif;
+
+    --radius-sm:  8px;
+    --radius-md:  14px;
+    --radius-lg:  20px;
+    --radius-pill: 980px;
+  }
+
+  /* ============================================================
+     BROWSER PREVIEW WRAPPER (email clients ignore this)
+     ============================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #e8e8ed;
+    font-family: var(--font);
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 16px 80px;
+  }
+  .preview-label {
+    text-align: center;
+    font-family: var(--font);
+    font-size: 11px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #8e8e93;
+    margin-bottom: 24px;
+  }
+
+  /* ============================================================
+     EMAIL SHELL
+     ============================================================ */
+  .email-shell {
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--color-surface);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,.14);
+  }
+
+  /* ============================================================
+     HEADER
+     ============================================================ */
+  .email-header {
+    background: var(--color-bg);
+    padding: 24px 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--color-ink);
+  }
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+    color: var(--color-accent);
+    flex: none;
+  }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: var(--color-ink);
+  }
+  .brand-name span { color: var(--color-ink-soft); font-weight: 400; }
+  .header-nav {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+  }
+  .header-nav a {
+    font-size: 12px;
+    color: var(--color-ink-soft);
+    text-decoration: none;
+    letter-spacing: .01em;
+  }
+  .header-nav a:hover { color: var(--color-accent); }
+
+  /* ============================================================
+     HERO TILE (dark)
+     ============================================================ */
+  .hero-tile {
+    background: var(--color-dark);
+    padding: 52px 40px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-tile::before {
+    content: "";
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: #5aa6ff;
+    margin-bottom: 18px;
+  }
+  .hero-title {
+    font-family: var(--font-display);
+    font-size: 34px;
+    font-weight: 600;
+    letter-spacing: -.025em;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 16px;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-sub {
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--color-on-dark-soft);
+    max-width: 380px;
+    margin: 0 auto 32px;
+  }
+  .btn-hero {
+    display: inline-block;
+    background: var(--color-accent);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 15px;
+    font-weight: 400;
+    padding: 13px 28px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+    letter-spacing: -.01em;
+  }
+  .btn-ghost {
+    display: inline-block;
+    color: #5aa6ff;
+    font-family: var(--font);
+    font-size: 14px;
+    text-decoration: none;
+    margin-left: 18px;
+    letter-spacing: -.01em;
+  }
+
+  /* ============================================================
+     INTRO
+     ============================================================ */
+  .intro {
+    background: var(--color-bg);
+    padding: 36px 40px 32px;
+    border-bottom: 1px solid var(--color-hairline);
+  }
+  .intro p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+  }
+  .intro p + p { margin-top: 14px; }
+  .intro strong { color: var(--color-ink); font-weight: 600; }
+
+  /* ============================================================
+     SECTION LABEL
+     ============================================================ */
+  .section-label {
+    padding: 28px 40px 0;
+    background: var(--color-surface);
+  }
+  .section-label span {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-label span::before {
+    content: "";
+    width: 20px; height: 2px;
+    background: var(--color-accent);
+    display: inline-block;
+  }
+
+  /* ============================================================
+     FEATURE ARTICLE
+     ============================================================ */
+  .feature {
+    background: var(--color-surface);
+    padding: 20px 40px 36px;
+  }
+  .feature-card {
+    background: #fff;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  .feature-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+    background: var(--color-surface-2);
+  }
+  .feature-body {
+    padding: 28px 28px 30px;
+  }
+  .feature-tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+    margin-bottom: 12px;
+  }
+  .feature-body h2 {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.2;
+    color: var(--color-ink);
+    margin-bottom: 12px;
+  }
+  .feature-body p {
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-ink-soft);
+    margin-bottom: 22px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--color-accent);
+    color: #fff;
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 400;
+    padding: 11px 22px;
+    border-radius: var(--radius-pill);
+    text-decoration: none;
+  }
+
+  /* ============================================================
+     2-COL SERVICE CARDS
+     ============================================================ */
+  .services-section {
+    background: var(--color-surface);
+    padding: 0 40px 36px;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  .svc-card {
+    background: #fff;
+    border: 1px solid var(--color-hairline);
+    border-radius: var(--radius-md);
+    padding: 22px 20px;
+    text-decoration: none;
+    display: block;
+    transition: transform .15s ease;
+  }
+  .svc-card:hover { transform: translateY(-2px); }
+  .svc-icon {
+    width: 44px; height: 44px;
+    background: var(--color-accent-soft);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-accent);
+    margin-bottom: 14px;
+  }
+  .svc-card h3 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-ink);
+    margin-bottom: 6px;
+    letter-spacing: -.01em;
+  }
+  .svc-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--color-ink-soft);
+    margin-bottom: 14px;
+  }
+  .svc-link {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* ============================================================
+     QUOTE / DARK BAND
+     ============================================================ */
+  .quote-band {
+    background: var(--color-dark-2);
+    padding: 40px 40px;
+    text-align: center;
+    border-top: 1px solid var(--color-hairline-dk);
+    border-bottom: 1px solid var(--color-hairline-dk);
+  }
+  .quote-stars {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 18px;
+    color: var(--color-gold);
+  }
+  .quote-band blockquote {
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    line-height: 1.4;
+    color: #fff;
+    max-width: 420px;
+    margin: 0 auto 18px;
+  }
+  .quote-who {
+    font-size: 13px;
+    color: var(--color-on-dark-soft);
+  }
+  .quote-who strong { color: #fff; font-weight: 600; }
+
+  /* ============================================================
+     TIP CALLOUT
+     ============================================================ */
+  .tip-section {
+    background: var(--color-surface);
+    padding: 0 40px 36px;
+  }
+  .tip-box {
+    background: var(--color-accent-soft);
+    border: 1px solid #c8dff7;
+    border-radius: var(--radius-md);
+    padding: 24px 24px;
+    margin-top: 20px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+  .tip-ico {
+    width: 40px; height: 40px;
+    background: var(--color-accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    flex: none;
+    margin-top: 2px;
+  }
+  .tip-box h3 {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--color-accent-dark);
+    margin-bottom: 6px;
+  }
+  .tip-box p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: #1a4a80;
+  }
+
+  /* ============================================================
+     DIVIDER
+     ============================================================ */
+  .divider {
+    height: 1px;
+    background: var(--color-hairline);
+    margin: 0 40px;
+  }
+
+  /* ============================================================
+     FOOTER
+     ============================================================ */
+  .email-footer {
+    background: var(--color-dark);
+    padding: 36px 40px 32px;
+  }
+  .footer-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .footer-brand-name {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    letter-spacing: -.02em;
+  }
+  .footer-brand-name span { color: var(--color-on-dark-soft); font-weight: 400; }
+  .footer-socials {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .social-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--color-hairline-dk);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-on-dark-soft);
+    text-decoration: none;
+  }
+  .footer-info {
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--color-on-dark-soft);
+    margin-bottom: 22px;
+  }
+  .footer-info a { color: var(--color-on-dark-soft); text-decoration: none; }
+  .footer-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-hairline-dk);
+  }
+  .footer-links a {
+    font-size: 11px;
+    color: #6e6e73;
+    text-decoration: none;
+    letter-spacing: .02em;
+  }
+  .footer-links a:hover { color: #fff; }
+  .unsubscribe {
+    margin-left: auto;
+    font-size: 11px;
+    color: #6e6e73;
+    text-decoration: underline;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: inherit;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 580px) {
+    body { padding: 0; }
+    .email-shell { border-radius: 0; }
+    .email-header { padding: 18px 20px; }
+    .header-nav { display: none; }
+    .hero-tile { padding: 40px 24px 36px; }
+    .hero-title { font-size: 26px; }
+    .intro, .feature, .services-section, .tip-section { padding-left: 20px; padding-right: 20px; }
+    .section-label { padding-left: 20px; padding-right: 20px; }
+    .services-grid { grid-template-columns: 1fr; }
+    .quote-band { padding: 32px 24px; }
+    .email-footer { padding: 28px 20px 24px; }
+    .divider { margin: 0 20px; }
+    .feature-body { padding: 20px 20px 24px; }
+    .btn-ghost { display: block; margin: 14px 0 0; }
+  }
+</style>
+</head>
+<body>
+
+<p class="preview-label">Newsletter preview — ανοίξτε σε browser για εμφάνιση</p>
+
+<!-- ============ EMAIL SHELL ============ -->
+<div class="email-shell" role="article" aria-label="Newsletter Xytas Tech">
+
+  <!-- PREHEADER (hidden, shows in email client preview) -->
+  <div style="display:none;max-height:0;overflow:hidden;color:#f5f5f7;font-size:1px;">
+    Ιούνιος 2026 — Συμβουλές ασφάλειας, νέα και προσφορές από την Xytas Tech &nbsp;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;&zwnj;
+  </div>
+
+  <!-- HEADER -->
+  <header class="email-header">
+    <a class="brand" href="https://www.xytastech.gr">
+      <svg class="brand-mark" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true">
+        <polygon points="8,8 12,8 15,5 18,8 22,8 22,12 25,15 22,18 22,22 18,22 15,25 12,22 8,22 8,18 5,15 8,12"></polygon>
+      </svg>
+      <span class="brand-name"><strong>Xytas</strong> <span>Tech</span></span>
+    </a>
+    <nav aria-label="Email navigation">
+      <ul class="header-nav">
+        <li><a href="https://www.xytastech.gr">Αρχική</a></li>
+        <li><a href="https://www.xytastech.gr/services.html">Υπηρεσίες</a></li>
+        <li><a href="https://www.xytastech.gr/contact.html">Επικοινωνία</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO TILE -->
+  <section class="hero-tile">
+    <p class="hero-eyebrow">Newsletter · Ιούνιος 2026</p>
+    <h1 class="hero-title">Το καλοκαίρι πλησιάζει. Η ασφάλεια δεν παίρνει διακοπές.</h1>
+    <p class="hero-sub">Πριν φύγετε διακοπές, βεβαιωθείτε ότι το σπίτι σας είναι προστατευμένο. Δείτε τι να ελέγξετε.</p>
+    <a class="btn-hero" href="https://www.xytastech.gr/contact.html">Ζητήστε δωρεάν εκτίμηση</a>
+    <a class="btn-ghost" href="https://www.xytastech.gr/services.html">Δείτε τις υπηρεσίες →</a>
+  </section>
+
+  <!-- INTRO -->
+  <section class="intro">
+    <p>Καλησπέρα,</p>
+    <p style="margin-top:14px;">Με το καλοκαίρι να έρχεται, <strong>οι διαρρήξεις σε αδειασμένα σπίτια αυξάνονται σημαντικά</strong>. Σε αυτό το τεύχος σας φέρνουμε πρακτικές συμβουλές για να φύγετε ήσυχοι, καθώς και νέα από την Xytas Tech.</p>
+    <p>Καλό καλοκαίρι με ηρεμία.</p>
+  </section>
+
+  <!-- FEATURE ARTICLE -->
+  <div class="section-label" style="padding-top:32px;"><span>Άρθρο μήνα</span></div>
+  <section class="feature">
+    <div class="feature-card">
+      <img class="feature-img" src="https://picsum.photos/seed/xytas-nl-hero/600/220?grayscale" width="600" height="220" alt="Κάμερα ασφαλείας εξωτερικού χώρου σε πρόσοψη κατοικίας" loading="lazy">
+      <div class="feature-body">
+        <p class="feature-tag">Οδηγός · 5' ανάγνωση</p>
+        <h2>5 πράγματα να ελέγξετε στο σύστημα ασφαλείας σας πριν τις διακοπές</h2>
+        <p>Ο συναγερμός, η μπαταρία backup, οι ειδοποιήσεις στο κινητό, ο χώρος εγγραφής των καμερών — δείτε την πλήρη λίστα ελέγχου που χρησιμοποιούν οι τεχνικοί μας.</p>
+        <a class="btn-primary" href="https://www.xytastech.gr/blog.html">Διαβάστε το άρθρο</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE CARDS -->
+  <div class="section-label"><span>Υπηρεσίες</span></div>
+  <section class="services-section">
+    <div class="services-grid">
+      <a class="svc-card" href="https://www.xytastech.gr/services.html">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="2"></rect><path d="M16 10l5-3v10l-5-3" stroke-linejoin="round"></path><circle cx="9" cy="12" r="2.4"></circle></svg>
+        </div>
+        <h3>Κάμερες ασφαλείας</h3>
+        <p>HD ανάλυση, νυχτερινή λήψη, απομακρυσμένη πρόσβαση από το κινητό.</p>
+        <span class="svc-link">Μάθετε περισσότερα →</span>
+      </a>
+      <a class="svc-card" href="https://www.xytastech.gr/services.html">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3a6 6 0 0 1 6 6v3l1.5 3H4.5L6 12V9a6 6 0 0 1 6-6Z" stroke-linejoin="round"></path><path d="M9.5 18a2.5 2.5 0 0 0 5 0" stroke-linecap="round"></path></svg>
+        </div>
+        <h3>Συναγερμοί</h3>
+        <p>Ασύρματα συστήματα με άμεση ειδοποίηση και backup μπαταρία.</p>
+        <span class="svc-link">Μάθετε περισσότερα →</span>
+      </a>
+      <a class="svc-card" href="https://www.xytastech.gr/services.html">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 3c1.5 3 5 4.5 5 9a5 5 0 0 1-10 0c0-2 1-3.5 2-4.5C9.5 9 12 7 12 3Z" stroke-linejoin="round"></path></svg>
+        </div>
+        <h3>Πυρανίχνευση</h3>
+        <p>Συστήματα έγκαιρης ανίχνευσης καπνού και φωτιάς.</p>
+        <span class="svc-link">Μάθετε περισσότερα →</span>
+      </a>
+      <a class="svc-card" href="https://www.xytastech.gr/services.html">
+        <div class="svc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4" stroke-linecap="round"></path></svg>
+        </div>
+        <h3>Ηλ. Κλείδωμα</h3>
+        <p>Πρόσβαση με κωδικό, κάρτα ή δακτυλικό αποτύπωμα.</p>
+        <span class="svc-link">Μάθετε περισσότερα →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIAL -->
+  <section class="quote-band">
+    <div class="quote-stars" aria-label="5 αστέρια">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 18l-6.6 3.2L6.7 14l-5-4.8 7-.9L12 2Z"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 18l-6.6 3.2L6.7 14l-5-4.8 7-.9L12 2Z"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 18l-6.6 3.2L6.7 14l-5-4.8 7-.9L12 2Z"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 18l-6.6 3.2L6.7 14l-5-4.8 7-.9L12 2Z"></path></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 2 3 6.5 7 .9-5 4.8 1.3 7L12 18l-6.6 3.2L6.7 14l-5-4.8 7-.9L12 2Z"></path></svg>
+    </div>
+    <blockquote>«Τοποθέτησαν κάμερες σε όλο το σπίτι μέσα σε μία μέρα. Νιώθω πραγματικά ασφαλής.»</blockquote>
+    <p class="quote-who"><strong>Μαρία Π.</strong> — Διαμέρισμα, Λάρισα</p>
+  </section>
+
+  <!-- TIP OF THE MONTH -->
+  <div class="section-label" style="padding-top:32px;"><span>Συμβουλή του μήνα</span></div>
+  <section class="tip-section">
+    <div class="tip-box">
+      <div class="tip-ico">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l2.5 2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+      </div>
+      <div>
+        <h3>Ελέγξτε την μπαταρία του συναγερμού σας</h3>
+        <p>Η backup μπαταρία στον συναγερμό σας πρέπει να αντικαθίσταται κάθε 2–3 χρόνια. Αν δείτε ένδειξη χαμηλής μπαταρίας, επικοινωνήστε μαζί μας πριν τις διακοπές. Η αντικατάσταση γίνεται σε 30 λεπτά.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- CTA BAND -->
+  <section style="background:var(--color-surface);padding:36px 40px;text-align:center;">
+    <p style="font-family:var(--font-display);font-size:21px;font-weight:600;letter-spacing:-.02em;color:var(--color-ink);margin-bottom:10px;">Έχετε ερωτήσεις για το σύστημά σας;</p>
+    <p style="font-size:14px;color:var(--color-ink-soft);margin-bottom:24px;line-height:1.6;">Είμαστε δίπλα σας. Γράψτε μας και ένας τεχνικός θα απαντήσει εντός μίας εργάσιμης ημέρας.</p>
+    <a class="btn-primary" href="https://www.xytastech.gr/contact.html" style="font-size:15px;padding:13px 28px;">Φόρμα επικοινωνίας</a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="email-footer">
+    <div class="footer-brand-row">
+      <svg width="22" height="22" viewBox="0 0 30 30" fill="none" stroke="#5aa6ff" stroke-width="1.7" stroke-linejoin="miter" aria-hidden="true">
+        <polygon points="8,8 12,8 15,5 18,8 22,8 22,12 25,15 22,18 22,22 18,22 15,25 12,22 8,22 8,18 5,15 8,12"></polygon>
+      </svg>
+      <span class="footer-brand-name"><strong>Xytas</strong> <span>Tech</span></span>
+    </div>
+    <div class="footer-socials">
+      <a class="social-btn" href="#" aria-label="Facebook">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v6h3v-6h3l1-3h-4v-2c0-.6.4-1 1-1Z"></path></svg>
+      </a>
+      <a class="social-btn" href="#" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle></svg>
+      </a>
+      <a class="social-btn" href="#" aria-label="YouTube">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.5 12 5.5 12 5.5s-6 0-7.9.6A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.6 7.9.6 7.9.6s6 0 7.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 22.4 12 31 31 0 0 0 22 8.2ZM10 15V9l5.2 3L10 15Z"></path></svg>
+      </a>
+    </div>
+    <div class="footer-info">
+      <strong style="color:#fff;">Xytas Tech</strong><br>
+      Ανθίμου Γαζή 25, Λάρισα 41222<br>
+      <a href="tel:+302410000000">+30 2410 000000</a> ·
+      <a href="mailto:info@xytastech.gr">info@xytastech.gr</a><br>
+      Δευτέρα–Παρασκευή, 09:00–18:00
+    </div>
+    <div class="footer-links">
+      <a href="https://www.xytastech.gr">Ιστοσελίδα</a>
+      <a href="https://www.xytastech.gr/services.html">Υπηρεσίες</a>
+      <a href="https://www.xytastech.gr/contact.html">Επικοινωνία</a>
+      <a href="https://www.xytastech.gr">Πολιτική απορρήτου</a>
+      <button class="unsubscribe" type="button">Διαγραφή από λίστα</button>
+    </div>
+  </footer>
+
+</div><!-- /.email-shell -->
+</body>
+</html>
